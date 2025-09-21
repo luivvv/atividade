@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathSpace - Calculadora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #f4f4f4;
+            min-height: 100vh;
+        }
+        header {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            margin-bottom: 8px;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+        nav a {
+            margin: 0 20px;
+            color: #f4f4f4;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: background 0.3s ease;
+        }
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        main {
+            padding: 50px 20px;
+            text-align: center;
+        }
+        main h2 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        main p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        footer {
+            background-color: rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+        /* Estilo da calculadora */
+        .calculadora {
+            background: rgba(255,255,255,0.1);
+            display: inline-block;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .botao {
+            width: 60px;
+            height: 60px;
+            font-size: 22px;
+            margin: 8px;
+            cursor: pointer;
+            border-radius: 12px;
+            border: none;
+            background: #f4f4f4;
+            color: #333;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+        }
+        .botao:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        #resultado {
+            width: 260px;
+            height: 60px;
+            margin: 15px auto;
+            font-size: 24px;
+            text-align: right;
+            background: #fff;
+            color: #333;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: inset 0 4px 6px rgba(0,0,0,0.1);
+        }
+        /* Formulário de contato */
+        form {
+            max-width: 450px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            color: #333;
+        }
+        form button {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        form button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MathSpace</h1>
+        <nav>
+            <a href="#home" onclick="mostrarSecao('home')">Início</a>
+            <a href="#calc" onclick="mostrarSecao('calc')">Calculadora</a>
+            <a href="#contato" onclick="mostrarSecao('contato')">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="secao">
+            <h2>Bem-vindo ao MathSpace</h2>
+            <p>Explore nossa calculadora prática e conteúdos de matemática com um visual moderno e agradável. Aprender nunca foi tão simples e elegante!</p>
+        </section>
+
+        <section id="calc" class="secao" style="display:none;">
+            <h2>Calculadora</h2>
+            <div class="calculadora">
+                <p id="resultado"></p>
+                <table>
+                    <tr>
+                        <td><button class="botao" onclick="limpar()">C</button></td>
+                        <td><button class="botao" onclick="voltar()">←</button></td>
+                        <td><button class="botao" onclick="operacao('/')">÷</button></td>
+                        <td><button class="botao" onclick="operacao('*')">×</button></td>
+                    </tr>
+                    <tr>
+                        <td><button class="botao" onclick="operacao('7')">7</button></td>
+                        <td><button class="botao" onclick="operacao('8')">8</button></td>
+                        <td><button class="botao" onclick="operacao('9')">9</button></td>
+                        <td><button class="botao" onclick="operacao('-')">-</button></td>
+                    </tr>
+                    <tr>
+                        <td><button class="botao" onclick="operacao('4')">4</button></td>
+                        <td><button class="botao" onclick="operacao('5')">5</button></td>
+                        <td><button class="botao" onclick="operacao('6')">6</button></td>
+                        <td><button class="botao" onclick="operacao('+')">+</button></td>
+                    </tr>
+                    <tr>
+                        <td><button class="botao" onclick="operacao('1')">1</button></td>
+                        <td><button class="botao" onclick="operacao('2')">2</button></td>
+                        <td><button class="botao" onclick="operacao('3')">3</button></td>
+                        <td rowspan="2"><button class="botao" style="height: 128px" onclick="calcular()">=</button></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><button class="botao" style="width: 128px" onclick="operacao('0')">0</button></td>
+                        <td><button class="botao" onclick="operacao('.')">.</button></td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section id="contato" class="secao" style="display:none;">
+            <h2>Contato</h2>
+            <p>Envie uma mensagem para dúvidas ou sugestões. Adoramos receber seu feedback!</p>
+            <form onsubmit="event.preventDefault(); alert('Mensagem enviada!'); this.reset();">
+                <input type="text" placeholder="Seu nome" required>
+                <input type="email" placeholder="Seu e-mail" required>
+                <textarea rows="4" placeholder="Sua mensagem" required></textarea>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 MathSpace - Criado por Luis Vinicios</p>
+    </footer>
+
+    <script>
+        function mostrarSecao(secao) {
+            document.querySelectorAll('.secao').forEach(function(el){
+                el.style.display = 'none';
+            });
+            document.getElementById(secao).style.display = 'block';
+        }
+
+        function operacao(num) {
+            var numero = document.getElementById('resultado').innerHTML;
+            document.getElementById('resultado').innerHTML = numero + num;
+        }
+        function limpar() {
+            document.getElementById('resultado').innerHTML = "";
+        }
+        function voltar() {
+            var resultado = document.getElementById('resultado').innerHTML;
+            document.getElementById('resultado').innerHTML = resultado.substring(0, resultado.length - 1);
+        }
+        function calcular() {
+            var resultado = document.getElementById('resultado').innerHTML;
+            if (resultado) {
+                document.getElementById('resultado').innerHTML = eval(resultado);
+            } else {
+                document.getElementById('resultado').innerHTML = "0";
+            }
+        }
+    </script>
+</body>
+</html>
